@@ -1,0 +1,150 @@
+<!-- ================================================= -->
+    <!-- MODAL : ADD / EDIT EXPENSE (JS CONTROLLED) -->
+    <!-- ================================================= -->
+    <!--
+  <div class="modal hidden">
+    <div class="overlay"></div>
+
+    <div class="modal__content">
+
+      <header class="modal__header">
+        <h2>Add Expense</h2>
+        <button class="modal__close">&times;</button>
+      </header>
+
+      <form class="form">
+
+        <div class="form__group">
+          <label class="form__label">Date</label>
+          <input type="date" class="form__input" />
+        </div>
+
+        <div class="form__group">
+          <label class="form__label">Category</label>
+          <select class="form__select">
+            <option>Food</option>
+            <option>Transport</option>
+            <option>Shopping</option>
+          </select>
+        </div>
+
+        <div class="form__group">
+          <label class="form__label">Amount</label>
+          <input type="number" class="form__input" />
+        </div>
+
+        <div class="form__actions">
+          <button class="btn btn--primary btn--full">
+            Save
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+
+  ```````````````````````````````````````````````````````````````````````````````````````````````````
+  // =================================================
+// Display Transaction List in Transactions Page[2]
+// =================================================
+
+const allTransactionsContainer = document.getElementById('allTransactions');
+
+const renderAllTransactions = (data = getTransactions()) => {
+  if (!allTransactionsContainer) return;
+
+  if (data.length === 0) {
+    allTransactionsContainer.innerHTML =
+      '<div class="table-empty">No transactions found</div>';
+    return;
+  }
+
+  allTransactionsContainer.innerHTML = `
+    <table class="transaction-table">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Category</th>
+          <th>Note</th>
+          <th>Type</th>
+          <th>Amount</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        ${data
+          .map(
+            (tx) => `
+          <tr>
+            <td>${tx.date || '-'}</td>
+            <td>${tx.category || '-'}</td>
+            <td>${tx.note || '-'}</td>
+            <td>${tx.type}</td>
+            <td class="${tx.type}">
+              ${tx.type === 'income' ? '+' : '-'} ₹${tx.amount}
+            </td>
+            <td>
+              <button class="delete-btn" data-id="${tx.id}">X</button>
+            </td>
+          </tr>
+        `,
+          )
+          .join('')}
+      </tbody>
+    </table>
+  `;
+};
+renderAllTransactions();
+
+// =======================================================
+// Display recent 5 Transaction List in Dashboard Page[1]
+// =======================================================
+
+const recentContainer = document.getElementById('recentTransactions');
+
+const renderRecentTransactions = () => {
+  if (!recentContainer) return;
+
+  const transactions = getTransactions();
+
+  if (transactions.length === 0) {
+    recentContainer.innerHTML = `
+      <div class="table-empty">
+        No transactions yet
+      </div>
+    `;
+    return;
+  }
+
+  const recent = [...transactions].reverse().slice(0, 5);
+
+  recentContainer.innerHTML = `
+    <table class="transaction-table">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Category</th>
+          <th>Amount</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${recent
+          .map(
+            (tx) => `
+          <tr>
+            <td>${tx.date}</td>
+            <td>${tx.category}</td>
+            <td class="${tx.type}">
+              ${tx.type === 'income' ? '+' : '-'} ₹${tx.amount}
+            </td>
+          </tr>
+        `,
+          )
+          .join('')}
+      </tbody>
+    </table>
+  `;
+};
+
+renderRecentTransactions();

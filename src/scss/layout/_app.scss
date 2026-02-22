@@ -1,0 +1,9 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.app {
+  display: flex;
+  grid-template-columns: 260px 1fr;
+  height: 100vh;
+  overflow: visible; //prevent body scroll
+}

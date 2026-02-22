@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FinTrack</title>
+
+    <link rel="icon" type="image/x-icon" href="/assets/favicon.png" />
+    <script>
+      (function () {
+        const saved = localStorage.getItem('fintrack-theme');
+        document.documentElement.setAttribute('data-theme', saved || 'light');
+      })();
+    </script>
+
+    <link rel="stylesheet" href="src/css/main.css" />
+    <!-- <script type="module" src="src/js/main.js"></script> -->
+  </head>
+
+  <body>
+    <div id="appLoader" class="app-loader">
+      <div class="spinner"></div>
+    </div>
+
+    <!-- Action Feedback Modal -->
+    <div class="modal hidden" id="actionModal">
+      <div class="modal__overlay"></div>
+
+      <div class="modal__box modal__box--small">
+        <p id="actionMessage">Success</p>
+      </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal hidden" id="deleteModal">
+      <div class="modal__overlay"></div>
+
+      <div class="modal__box">
+        <h3>Delete Transaction</h3>
+        <p>Are you sure you want to delete this transaction?</p>
+
+        <div class="modal__actions">
+          <button class="btn-secondary" id="cancelDelete">Cancel</button>
+          <button class="btn-danger" id="confirmDelete">Yes, Delete</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Delete All Confirmation Modal -->
+    <div class="modal hidden" id="deleteAllModal">
+      <div class="modal__overlay"></div>
+      <div class="modal__box">
+        <h3>Confirm Delete</h3>
+        <p>Are you sure you want to delete all the transactions?</p>
+
+        <div class="modal__actions">
+          <button id="confirmDeleteAll" class="btn-danger">Yes</button>
+          <button id="cancelDeleteAll" class="btn-secondary">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="app">
+      <!-- ================= SIDEBAR ================= -->
+      <aside class="sidebar">
+        <div class="sidebar__brand">
+          <img src="assets/logo.png" class="sidebar__logo" alt="FinTrack" />
+          <span class="sidebar__title">FinTrack</span>
+        </div>
+
+        <nav class="sidebar__nav">
+          <ul class="nav-list">
+            <li class="nav-item" data-page="dashboard">
+              <img src="assets/icons/dashboard.svg" class="nav-icon" />
+              <span>Dashboard</span>
+            </li>
+
+            <li class="nav-item" data-page="transactions">
+              <img src="assets/icons/expense.svg" class="nav-icon" />
+              <span>Transactions</span>
+            </li>
+
+            <li class="nav-item" data-page="form">
+              <img src="assets/icons/add.svg" class="nav-icon" />
+              <span>Add Transaction</span>
+            </li>
+
+            <li class="nav-item" data-page="reports">
+              <img src="assets/icons/category.svg" class="nav-icon" />
+              <span>Reports</span>
+            </li>
+
+            <li class="nav-item" data-page="settings">
+              <img src="assets/icons/settings.svg" class="nav-icon" />
+              <span>Settings</span>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="sidebar__logout">
+          <img src="assets/icons/logout.svg" class="nav-icon" />
+          <span>Logout</span>
+        </div>
+      </aside>
+
+      <!-- ================= MAIN ================= -->
+      <main class="main">
+        <!-- <div class="spinner hidden" id="globalSpinner"></div>
+          <svg>
+            <use href="assets/icons/spinner.svg"></use>
+          </svg>
+        </div> 
+
+        UI Message 
+        <div class="ui-feedback hidden" id="uiFeedback"></div>
+
+        <div class="error">
+            <div>
+              <svg>
+                <use href="assets/icons/triangle.svg"></use>
+              </svg>
+            </div>
+            <p>No transaction found, Please try again!!</p>
+          </div>  -->
+
+        <!-- ================================================= -->
+        <!-- PAGE 1: DASHBOARD -->
+        <!-- ================================================= -->
+        <section class="page page--dashboard active">
+          <header class="topbar">
+            <h1 class="topbar__title">Dashboard</h1>
+
+            <div class="topbar__actions">
+              <div class="calendar-control">
+                <button class="icon-btn" id="calendarBtn">
+                  <img src="assets/icons/calendar.svg" />
+                </button>
+                <input type="date" id="dashboardDate" class="hidden" />
+              </div>
+
+              <button class="icon-btn">
+                <img src="assets/icons/filter.svg" />
+              </button>
+
+              <button class="btn-primary" data-page="form">
+                <img src="assets/icons/add.svg" />
+                <span>Add Expense</span>
+              </button>
+            </div>
+          </header>
+
+          <!-- Summary -->
+          <section class="summary">
+            <div class="summary-card summary-card--income">
+              <h3>Total Income</h3>
+              <p class="summary-amount" id="totalIncome">₹0</p>
+            </div>
+
+            <div class="summary-card summary-card--expense">
+              <h3>Total Expense</h3>
+              <p class="summary-amount" id="totalExpense">₹0</p>
+            </div>
+
+            <div class="summary-card summary-card--balance">
+              <h3>Balance</h3>
+              <p class="summary-amount" id="totalBalance">₹0</p>
+            </div>
+          </section>
+
+          <!-- Recent Transactions -->
+          <section class="dashboard__transactions">
+            <div class="dashboard__transactions-header">
+              <h2>Recent Transactions</h2>
+              <button class="icon-btn" id="recentSortBtn">
+                <img src="assets/icons/sort.svg" />
+              </button>
+            </div>
+
+            <div class="card">
+              <div class="transactions__table" id="recentTransactions">
+                <div class="table">
+                  <div class="table-empty">
+                    <p>No transactions yet. Add your first expense.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <!-- ================================================= -->
+        <!-- PAGE 2: TRANSACTIONS -->
+        <!-- ================================================= -->
+        <section class="page page--transactions hidden">
+          <header class="topbar">
+            <h1 class="topbar__title">Transactions</h1>
+
+            <div class="topbar__actions tx-controls">
+              <!-- Filter -->
+              <button class="icon-btn" id="filterIcon">
+                <img src="assets/icons/filter.svg" />
+              </button>
+              <select class="filter-select hidden" id="typeFilter">
+                <option value="all">All</option>
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+              </select>
+
+              <!-- Search -->
+              <button class="icon-btn" id="searchIcon">
+                <img src="assets/icons/search.svg" />
+              </button>
+              <input
+                type="text"
+                class="search-input hidden"
+                id="searchInput"
+                placeholder="Search category or note"
+              />
+
+              <!-- Sort -->
+              <button class="icon-btn" id="sortIcon">
+                <img src="assets//icons/sort.svg" />
+              </button>
+              <select class="filter-select hidden" id="sortBy">
+                <option value="date">Sort by Date</option>
+                <option value="amount">Sort by Amount</option>
+              </select>
+            </div>
+          </header>
+
+          <div class="transactions__table" id="allTransactions">
+            <div class="table-empty">No transactions found</div>
+          </div>
+        </section>
+
+        <!-- ================================================= -->
+        <!-- PAGE 3: ADD / EDIT FORM -->
+        <!-- ================================================= -->
+        <section class="page page--form hidden">
+          <header class="topbar">
+            <h1 class="topbar__title">Add Transaction</h1>
+          </header>
+
+          <div class="form-container">
+            <form class="form form-card" id="transactionForm">
+              <div class="form__group">
+                <label class="form__label">Amount</label>
+                <input class="form__input" type="number" id="amount" required />
+              </div>
+
+              <div class="form__group">
+                <label class="form__label">Type</label>
+                <select class="form__select" id="type">
+                  <option value="expense">Expense</option>
+                  <option value="income">Income</option>
+                </select>
+              </div>
+
+              <div class="form__group">
+                <label class="form__label">Category</label>
+                <input class="form__input" type="text" id="category" />
+              </div>
+
+              <div class="form__group">
+                <label class="form__label">Note</label>
+                <input class="form__input" type="text" id="note" />
+              </div>
+
+              <div class="form__group">
+                <label class="form__label">Date</label>
+                <input class="form__input" type="date" id="date" />
+              </div>
+
+              <div class="form__group">
+                <label class="form__label">Currency</label>
+                <select class="form__select" id="currency">
+                  <option value="INR">INR (₹)</option>
+                  <option value="USD">USD ($)</option>
+                  <option value="EUR">EUR (€)</option>
+                  <option value="GBP">GBP (£)</option>
+                </select>
+              </div>
+
+              <div class="form__actions">
+                <button
+                  type="button"
+                  class="btn-secondary"
+                  data-page="transactions"
+                >
+                  Cancel
+                </button>
+
+                <button type="submit" class="btn-primary">
+                  Save Transaction
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- ================================================= -->
+        <!-- PAGE 4: REPORTS -->
+        <!-- ================================================= -->
+        <section class="page page--reports hidden">
+          <header class="topbar">
+            <h1 class="topbar__title">Reports</h1>
+          </header>
+          <!-- 
+          <div class="reports-grid">
+            <div class="report-card">
+              <h3>Expense by Category</h3>
+              <div id="categoryReport" class="report-content">
+                <p class="empty-text">No data available</p>
+              </div>
+            </div>
+
+            <div class="report-card">
+              <h3>Monthly Summary</h3>
+              <div id="monthlyReport" class="report-content">
+                <p class="empty-text">No data available</p>
+              </div>
+            </div>
+          </div> -->
+
+          <!-- Summary Cards -->
+          <section class="summary reports-summary">
+            <div class="summary-card summary-card--income">
+              <h3>Total Income</h3>
+              <p class="summary-amount" id="reportIncome">₹0</p>
+            </div>
+
+            <div class="summary-card summary-card--expense">
+              <h3>Total Expense</h3>
+              <p class="summary-amount" id="reportExpense">₹0</p>
+            </div>
+
+            <div class="summary-card summary-card--balance">
+              <h3>Balance</h3>
+              <p class="summary-amount" id="reportBalance">₹0</p>
+            </div>
+          </section>
+
+          <!-- Category Pie -->
+          <div class="report-card">
+            <h3>Expense by Category</h3>
+
+            <div class="report-category-layout">
+              <!-- LEFT -->
+              <div class="chart-box">
+                <canvas id="categoryChart"></canvas>
+              </div>
+
+              <!-- RIGHT -->
+              <div id="categoryLegend" class="category-legend"></div>
+            </div>
+          </div>
+
+          <div class="report-card">
+            <h3>Monthly Analysis</h3>
+
+            <div class="report-monthly-layout">
+              <!-- Left: Balance Trend -->
+              <div class="chart-box">
+                <canvas id="balanceChart"></canvas>
+              </div>
+
+              <!-- Right: Income vs Expense -->
+              <div class="chart-box">
+                <canvas id="monthlyChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================= -->
+        <!-- PAGE 5: SETTINGS -->
+        <!-- ================================================= -->
+        <section class="page page--settings hidden">
+          <header class="topbar">
+            <h1 class="topbar__title">Settings</h1>
+          </header>
+
+          <div class="settings-container">
+            <!-- Preferences -->
+            <div class="settings-card">
+              <h3>Preferences</h3>
+
+              <div class="setting-item">
+                <label for="currencySetting" class="setting-label"
+                  >Currency</label
+                >
+                <select id="currencySetting" class="setting-select">
+                  <option value="INR">₹ INR</option>
+                  <option value="USD">$ USD</option>
+                  <option value="EUR">€ EUR</option>
+                  <option value="GBP">£ GBP</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Appearance -->
+            <div class="settings-card">
+              <h3>Appearance</h3>
+
+              <div class="setting-row">
+                <span>Theme</span>
+                <button id="themeToggle" class="theme-toggle">
+                  Dark Mode 🌙
+                </button>
+              </div>
+            </div>
+
+            <!-- Danger Zone -->
+            <div class="settings-card settings-card--danger">
+              <h3>Danger Zone</h3>
+
+              <div class="setting-item">
+                <button id="deleteAllBtn" class="btn-danger">
+                  Delete All Transactions
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script type="module" src="./src/js/main.js"></script>
+    <script type="module" src="src/js/theme.js"></script>
+  </body>
+</html>

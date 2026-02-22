@@ -1,0 +1,20 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: $font-primary;
+  background-color: $color-bg-main;
+  color: $color-text-primary;
+}
+
+/* Utility: hide element */
+.hidden {
+  display: none !important;
+}

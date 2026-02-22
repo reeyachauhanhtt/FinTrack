@@ -1,0 +1,17 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.nav-icon,
+.btn img {
+  width: 20px;
+  height: 20px;
+}
+
+// .nav-item--active img {
+//   filter: brightness(0) invert(1);
+// }
+
+.btn--icon:hover img {
+  filter: brightness(0) saturate(100%) invert(31%) sepia(89%) saturate(748%)
+    hue-rotate(210deg);
+}

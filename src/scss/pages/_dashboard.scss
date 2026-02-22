@@ -1,0 +1,25 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.dashboard {
+  &__summary {
+    margin-bottom: 2.5rem;
+  }
+
+  &__transactions {
+    &-header {
+      @include flex-between;
+      margin-bottom: 1rem;
+    }
+
+    &-filters {
+      display: flex;
+      gap: 0.75rem;
+    }
+  }
+}
+.summary,
+.dashboard__transactions {
+  width: 100%;
+  padding: 4px;
+}

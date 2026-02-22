@@ -1,0 +1,85 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.sidebar {
+  width: 260px;
+  height: 100vh;
+  flex-shrink: 0;
+  background: var(--bg-sidebar);
+  color: var(--text-primary);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ================= BRAND ================= */
+
+.sidebar__brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.sidebar__logo {
+  width: 130%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.sidebar__title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* ================= NAV ================= */
+
+.sidebar__nav {
+  flex: 1;
+}
+
+.nav-list {
+  list-style: none;
+  padding: 10px;
+  margin: 0;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--text-secondary);
+  transition: all 0.2s ease;
+}
+
+.nav-item:hover {
+  background: var(--hover-bg);
+  color: var(--text-primary);
+}
+
+.nav-item.active {
+  background: var(--hover-bg);
+  color: var(--text-primary);
+}
+
+/* ================= LOGOUT ================= */
+
+.sidebar__logout {
+  padding: 16px 20px;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #ef4444;
+  cursor: pointer;
+}
+
+.sidebar__logout:hover {
+  background: rgba(239, 68, 68, 0.1);
+}

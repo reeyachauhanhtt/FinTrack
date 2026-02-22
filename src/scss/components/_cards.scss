@@ -1,0 +1,84 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+/* Summary layout */
+.summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+/* Base card */
+.summary-card,
+.report-card,
+.settings-card {
+  background: var(--bg-card);
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid var(--border-color);
+  border-left: none;
+  position: relative;
+  overflow: hidden;
+
+  color: var(--text-primary);
+  box-shadow: var(--card-shadow);
+
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Hover */
+.summary-card:hover,
+.report-card:hover,
+.settings-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* Full-height accent bar */
+.summary-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+}
+
+/* Variants */
+.summary-card--income::before {
+  background: #3b82f6;
+}
+
+.summary-card--expense::before {
+  background: #ef4444;
+}
+
+.summary-card--balance::before {
+  background: #3b82f6;
+}
+
+/* Typography */
+.summary-card h1,
+.summary-card h2,
+.summary-card h3,
+.summary-card h4 {
+  color: var(--text-primary);
+}
+
+.summary-card p,
+.summary-card span {
+  color: var(--text-secondary);
+}
+
+.summary-card--income .summary-amount {
+  color: #16a34a;
+}
+
+.summary-card--expense .summary-amount {
+  color: #dc2626;
+}
+
+.summary-card--balance .summary-amount {
+  color: var(--primary-color);
+}

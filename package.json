@@ -1,0 +1,23 @@
+{
+  "name": "fintrack",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "start": "live-server",
+    "sass": "sass src/scss/main.scss src/css/main.css --watch"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "live-server": "^1.2.2",
+    "sass": "^1.97.3"
+  },
+  "dependencies": {
+    "chart.js": "^4.5.1",
+    "json": "^11.0.0",
+    "json-server": "^0.17.4",
+    "server": "^1.0.42"
+  }
+}
